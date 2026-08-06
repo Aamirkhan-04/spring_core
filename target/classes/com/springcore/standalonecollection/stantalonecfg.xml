@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:utit="http://www.springframework.org/schema/util"
+	xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/util
+           http://www.springframework.org/schema/util/spring-util.xsd">
+
+	<!-- Stand Alone Collection -->
+
+	<utit:list list-class="java.util.LinkedList"
+		id="mybestfriends">
+		<value>Aftab</value>
+		<value>Altamash</value>
+		<value>Saqlain</value>
+		<value>Akib</value>
+	</utit:list>
+
+	<utit:map map-class="java.util.TreeMap" id="fees">
+	<entry key="Java" value="40000"/>
+	<entry key="C" value="10000"/>
+	<entry key="C++" value="20000"/>
+	<entry key="Python" value="30000"/>
+	</utit:map>
+	
+	<utit:properties id="dbconfig">
+	<prop key="driver">com.mysql.cj.jdbc.Driver</prop>
+	<prop key="url">jdbc:mysql://localhost:3306/properties</prop>
+	<prop key="username">Aamirkhan43</prop>
+	<prop key="password">Aamirkhan43@</prop>
+	</utit:properties>
+
+	<bean name="person1"
+		class="com.springcore.standalonecollection.Person">
+		<property name="freainds" ref="mybestfriends"/>
+		<property name="feestructure" ref="fees"/>
+		<property name="properties" ref="dbconfig"/>
+		
+	</bean>
+
+
+</beans>
